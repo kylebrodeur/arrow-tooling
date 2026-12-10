@@ -1,0 +1,48 @@
+{
+  "name": "arrow-tooling",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "The Arrow.js tooling: a source-neutral design IR, the source and target adapters, the spec-to-Arrow generator, the scaffold, and the parity checker.",
+  "license": "MIT",
+  "keywords": [
+    "arrow-js",
+    "arrowjs",
+    "design-to-code",
+    "codegen",
+    "scaffold"
+  ],
+  "bin": {
+    "arrow-tooling": "./bin/arrow-tooling.mjs"
+  },
+  "exports": {
+    "./ir": "./src/ir/schema.ts",
+    "./adapters": "./src/adapters/index.ts"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "references/",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "pnpm typecheck && pnpm check:guard && pnpm test",
+    "typecheck": "tsc --noEmit",
+    "check:guard": "node ../arrow-guard/guard/cli.mjs src",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@arrow-js/core": "1.0.6"
+  },
+  "devDependencies": {
+    "@arrow-js/core": "1.0.6",
+    "@types/node": "22.15.30",
+    "happy-dom": "^20.0.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.7"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.15.0"
+}
