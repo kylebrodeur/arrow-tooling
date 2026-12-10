@@ -1,0 +1,12 @@
+# The tooling repo's own command surface.
+#
+# The control plane reads this to mount one command group for this repo.
+# Adding a command is a repo-side edit, so the control plane never grows
+# a wrapper per repo.
+
+[commands]
+name = "check"
+summary = "Typecheck the design IR, scan it with the guard, and run its tests."
+kind = "shell"
+argv = ["pnpm check"]
+timeout = 300
