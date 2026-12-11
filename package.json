@@ -28,7 +28,7 @@
   "scripts": {
     "check": "pnpm typecheck && pnpm check:guard && pnpm test",
     "typecheck": "tsc --noEmit",
-    "check:guard": "node ../arrow-guard/guard/cli.mjs src",
+    "check:guard": "node node_modules/arrow-guard/guard/cli.mjs src",
     "test": "vitest run"
   },
   "peerDependencies": {
@@ -37,6 +37,7 @@
   "devDependencies": {
     "@arrow-js/core": "1.0.6",
     "@types/node": "22.15.30",
+    "arrow-guard": "github:kylebrodeur/arrow-guard#v1.0.2",
     "happy-dom": "^20.0.0",
     "typescript": "5.9.3",
     "vitest": "4.1.7"

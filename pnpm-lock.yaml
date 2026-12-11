@@ -172,6 +172,9 @@ importers:
       '@types/node':
         specifier: 22.15.30
         version: 22.15.30
+      arrow-guard:
+        specifier: github:kylebrodeur/arrow-guard#v1.0.2
+        version: https://codeload.github.com/kylebrodeur/arrow-guard/tar.gz/6cbade13e7b1a722715a2763949a78e136f05de5
       happy-dom:
         specifier: ^20.0.0
         version: 20.14.6
@@ -347,6 +350,12 @@ packages:
 
   '@vitest/utils@4.1.7':
     resolution: {integrity: sha512-T532WBu791cBxJlCl6SO+J14l81DQx6uQHm1bQbmCDY7nqlEIgkza/UFnSBNaUtSf41unldDFjdOBYEQC4b5Hw==}
+
+  arrow-guard@https://codeload.github.com/kylebrodeur/arrow-guard/tar.gz/6cbade13e7b1a722715a2763949a78e136f05de5:
+    resolution: {gitHosted: true, integrity: sha512-UR0EPa2f0qJKSxVmoEzswd9gv1NJQNJJdgh1JYvN2PQfZPFVIvorjb+yCOxy0nf8WzW1gfhgz0IwmSKHjF/6vA==, tarball: https://codeload.github.com/kylebrodeur/arrow-guard/tar.gz/6cbade13e7b1a722715a2763949a78e136f05de5}
+    version: 1.0.0
+    engines: {node: '>=24'}
+    hasBin: true
 
   assertion-error@2.0.1:
     resolution: {integrity: sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA==}
@@ -772,6 +781,8 @@ snapshots:
       '@vitest/pretty-format': 4.1.7
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.1
+
+  arrow-guard@https://codeload.github.com/kylebrodeur/arrow-guard/tar.gz/6cbade13e7b1a722715a2763949a78e136f05de5: {}
 
   assertion-error@2.0.1: {}
 
