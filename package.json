@@ -20,6 +20,7 @@
     "./adapters": "./src/adapters/index.ts"
   },
   "files": [
+    "LICENSE",
     "src/",
     "bin/",
     "references/",
