@@ -6,126 +6,30 @@
  * contract between them, so adding a source format does not touch the
  * Arrow side, and adding a target does not touch the source side.
  *
- * WHY AN IR AT ALL, RATHER THAN READING THE SOURCE DIRECTLY.
- *
- * The hard parts of a design-to-code port are the same whatever the
- * source format is: preserving the design's tokens instead of their
- * resolved values, reading the layout geometry, and finding the semantic
- * intent of each node. If each source format solved those separately,
- * every target would inherit every source format's quirks.
- *
- * WHAT THE IR CARRIES.
- *
- * - The node tree, with bounds, layout and fills.
- * - The variables, BY NAME, never resolved to values.
- * - The semantic channel: a free-text annotation per node that says what
- *   the node is for.
- * - The conventions: which nodes are atoms, which are composites, which
- *   are captions that are never ported.
+ * The node shapes themselves are generic contracts and live in
+ * `../contracts/common.js`. This module adds the conventions: the rules
+ * that decide what a node IS, which are the same whatever the source
+ * format is.
  */
+import type {
+  IRDocument,
+  IRFrame,
+  IRLane,
+  IRNode,
+} from "../contracts/common.js";
 
-/** A point in the design's own coordinate space. */
-export interface IRPoint {
-  x: number;
-  y: number;
-}
-
-/** A rectangle in the design's own coordinate space. */
-export interface IRBounds {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
-/** How a node takes its size. */
-export type IRResize =
-  /** Fill the container: a percentage, or a flex grow. */
-  | { kind: "fill" }
-  /** Shrink-wrap the children. */
-  | { kind: "hug" }
-  /** A fixed size. */
-  | { kind: "fixed"; width: number; height: number };
-
-/** The flexbox-shaped layout a node declares. */
-export interface IRLayout {
-  direction: "row" | "column";
-  gap: number;
-  padding: { top: number; right: number; bottom: number; left: number };
-  alignItems: "flex-start" | "center" | "flex-end" | "stretch";
-  justifyContent: "flex-start" | "center" | "space-between" | "flex-end";
-}
-
-/** What kind of node this is. */
-export type IRNodeKind = "group" | "shape" | "text" | "vector" | "instance";
-
-/** Which lane a node belongs to. */
-export type IRLane = "atom" | "composite" | "screen" | "sheet" | "caption";
-
-/** A design variable, by NAME. */
-export interface IRVariable {
-  /** The variable's name, without the `$`. */
-  name: string;
-  /** The group's name: `colors`, `typography`, `spacing`. */
-  group: string;
-  /** The value it holds in the source, for reference. */
-  value: string;
-}
-
-/** One node in the design. */
-export interface IRNode {
-  /** The node's id, unique within the document. */
-  id: string;
-  /** The node's name. The conventions are read from it. */
-  name: string;
-  kind: IRNodeKind;
-  /** Where the node sits. */
-  bounds: IRBounds;
-  /** How the node takes its size. */
-  resize: IRResize;
-  /** The node's layout, when it has children. */
-  layout?: IRLayout;
-  /** The node's children, in order. */
-  children: IRNode[];
-  /**
-   * The semantic channel.
-   *
-   * A free-text annotation the source file carries, read as key-prefixed
-   * lines: `target:`, `role:`, `lane:`, `state:`, `flow:`. It is the
-   * channel for everything that is NOT identity, because identity lives in
-   * the name.
-   */
-  context?: string;
-  /** The lane the conventions put this node in. */
-  lane: IRLane;
-  /** The text, when the node is a text node. */
-  text?: string;
-  /** The variables this node's fills and strokes reference, by name. */
-  variables?: string[];
-}
-
-/** A frame in the design: the thing that becomes a component. */
-export interface IRFrame {
-  id: string;
-  name: string;
-  /** The screen's states, from the conventions in the name. */
-  states: string[];
-  /** The transitions out of this screen, from the context channel. */
-  transitions: string[];
-  root: IRNode;
-}
-
-/** A whole design document. */
-export interface IRDocument {
-  /** The source format's version string, for the record. */
-  version: string;
-  /** The document's name. */
-  name: string;
-  /** The variables, by name. */
-  variables: IRVariable[];
-  /** The frames, in document order. */
-  frames: IRFrame[];
-}
+export type {
+  IRBounds,
+  IRDocument,
+  IRFrame,
+  IRLane,
+  IRLayout,
+  IRNode,
+  IRNodeKind,
+  IRPoint,
+  IRResize,
+  IRVariable,
+} from "../contracts/common.js";
 
 /**
  * The source adapter: reads a design file into the IR.

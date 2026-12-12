@@ -75,6 +75,8 @@ describe("the Arrow target adapter", () => {
 
     const code = await arrowTarget.emit(frame, { classPrefix: "arrow" });
 
+    // The emitted import is text, not a dependency of this package.
+    expect(code).toContain('import { html } from "@arrow-js/core";');
     // It imports the contract, so the emitted component is the family's.
     expect(code).toContain('import type { ComponentHandle } from "arrow-components";');
     // It has the handle's three methods.

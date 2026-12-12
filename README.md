@@ -22,9 +22,49 @@ in the IR, is what stops every target inheriting every source's quirks.
 
 | Path | What it is |
 |---|---|
-| `src/ir/schema.ts` | The IR: the node tree, the variables, the semantic channel, the conventions. |
+| `src/ir/schema.ts` | The IR conventions: the node tree rules, the semantic channel, the adapter contracts. |
 | `src/adapters/arrow.ts` | The Arrow target adapter. It writes an Arrow component that mounts, updates and disposes. |
 | `src/adapters/index.ts` | The adapter registry. |
+| `src/adapters/intake/` | The source intake: DTCG JSON, CSS custom properties, static HTML specimens, DESIGN.md and handoff bundles into the IR. |
+| `src/contracts/` | The generic locked contracts: sources, contributors, plans, receipts, portable artifacts. |
+| `src/integrity/` | Canonical JSON and SHA-256 document integrity. |
+| `src/receipts/` | Generation receipt creation and verification. |
+| `src/artifacts/` | Portable artifact verification and confined materialization. |
+| `src/validators/` | The neutral validator registry and the Arrow template, CSS structure, import boundary and browser cold-load factories. |
+
+## The locked contracts
+
+A build is only reproducible if its record is exact: the sources it read,
+the digest of every file it produced, and the ownership of every
+destination it wrote. `src/contracts/` carries those shapes and nothing
+else: no recipe graph, no product model, no source-format detail. A
+managed artifact must equal its plan integrity exactly. A project-owned
+artifact is recorded and never written over.
+
+## The integrity
+
+`src/integrity/` is one canonical JSON form: sorted keys at every level,
+no insignificant whitespace, and a TypeError on a non-finite number,
+because bytes that do not round-trip cannot be hashed consistently. Every
+digest in the tooling is computed over those canonical bytes.
+
+## The validators
+
+A validator is a named check with a closed configuration schema. The
+registry refuses an open schema and a duplicate or unnamespaced id, and
+`validateWorkspace` isolates a throwing validator into a diagnostic so one
+broken check never hides another's findings. The browser cold-load check
+takes its browser through an injected probe: the core carries no browser
+dependency, and a caller that supplies none gets a refusal, never a silent
+pass.
+
+## The intake
+
+An intake adapter reads ONE design format and preserves its inputs byte
+for byte. The registry runs detection across all of them, isolates a
+failing detector, and refuses a tied match rather than guessing. The
+result is a proposal: the IR document, the preserved sources, and every
+mapping it inferred with a confidence.
 
 ## The conventions
 
